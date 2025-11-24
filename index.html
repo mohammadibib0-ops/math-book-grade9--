@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتاب الرياضيات - الصف التاسع - مدرسة حوارة الثانوية للبنين</title>
+    <style>
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #2e86c1;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #1a5276;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .school-info {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 2rem auto;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+        
+        .sidebar {
+            flex: 0 0 300px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            height: fit-content;
+        }
+        
+        .sidebar h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .units-list {
+            list-style: none;
+        }
+        
+        .units-list li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .units-list a {
+            display: block;
+            padding: 0.8rem 1rem;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            text-decoration: none;
+            color: var(--dark-color);
+            transition: all 0.3s ease;
+            border-right: 4px solid transparent;
+        }
+        
+        .units-list a:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            border-right-color: var(--accent-color);
+            transform: translateX(-5px);
+        }
+        
+        .units-list a.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-right-color: var(--accent-color);
+        }
+        
+        .main-content {
+            flex: 1;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            min-height: 600px;
+        }
+        
+        .unit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        .unit-title {
+            color: var(--primary-color);
+        }
+        
+        .unit-info {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .unit-info span {
+            background-color: var(--light-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .lesson-card {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--secondary-color);
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lesson-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .lesson-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .lesson-card .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        .lesson-card .btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        /* قسم الأسئلة */
+        .questions-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--light-color);
+        }
+        
+        .questions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .questions-title {
+            color: var(--primary-color);
+        }
+        
+        .quiz-controls {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .quiz-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .quiz-btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .quiz-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .question-container {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .question-number {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            background-color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #ddd;
+        }
+        
+        .option:hover {
+            background-color: #f8f9fa;
+            border-color: var(--secondary-color);
+        }
+        
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: var(--secondary-color);
+        }
+        
+        .option.correct {
+            background-color: #e8f5e9;
+            border-color: var(--success-color);
+        }
+        
+        .option.incorrect {
+            background-color: #ffebee;
+            border-color: var(--danger-color);
+        }
+        
+        .option input {
+            display: none;
+        }
+        
+        .option-label {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .option.selected .option-label {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .option.correct .option-label {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+        
+        .option.incorrect .option-label {
+            background-color: var(--danger-color);
+            border-color: var(--danger-color);
+            color: white;
+        }
+        
+        .option-text {
+            flex: 1;
+        }
+        
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background-color: #e8f5e9;
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+        
+        .feedback.incorrect {
+            background-color: #ffebee;
+            color: var(--danger-color);
+            border: 1px solid var(--danger-color);
+        }
+        
+        .quiz-results {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            display: none;
+            margin-top: 2rem;
+        }
+        
+        .results-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .results-message {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light-color);
+        }
+        
+        .nav-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-btn:hover {
+            background-color: var(--primary-color);
+        }
+        
+        .nav-btn:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        .footer-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .copyright {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                flex: 1;
+            }
+            
+            .lessons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .unit-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .questions-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .quiz-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo">M</div>
+            <div>
+                <h1>كتاب الطالب لمادة الرياضيات</h1>
+                <p class="subtitle">الصف التاسع - الفصل الدراسي الأول</p>
+                <p class="school-info">مدرسة حوارة الثانوية للبنين</p>
+            </div>
+            <div class="logo">H</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <aside class="sidebar">
+            <h2>الوحدات الدراسية</h2>
+            <ul class="units-list">
+                <li><a href="#" class="active" data-unit="1">الوحدة 1: المتباينات الخطية</a></li>
+                <li><a href="#" data-unit="2">الوحدة 2: العلاقات والاقترانات</a></li>
+                <li><a href="#" data-unit="3">الوحدة 3: المعادلات التربيعية</a></li>
+                <li><a href="#" data-unit="4">الوحدة 4: الهندسة الإحداثية</a></li>
+            </ul>
+            
+            <h2 style="margin-top: 2rem;">موارد إضافية</h2>
+            <ul class="units-list">
+                <li><a href="#">اختبارات تقييمية</a></li>
+                <li><a href="#">تمارين إضافية</a></li>
+                <li><a href="#">فيديوهات تعليمية</a></li>
+                <li><a href="#">أوراق عمل</a></li>
+            </ul>
+        </aside>
+        
+        <main class="main-content">
+            <div class="unit-header">
+                <h2 class="unit-title">الوحدة 1: المتباينات الخطية</h2>
+                <div class="unit-info">
+                    <span>4 دروس</span>
+                    <span>مشروع وحدة</span>
+                    <span>اختبار نهائي</span>
+                </div>
+            </div>
+            
+            <div class="lessons-grid">
+                <div class="lesson-card">
+                    <h3>الدرس 1: المجموعات والفترات</h3>
+                    <p>التعبير عن المتباينات باستعمال المجموعات والفترات، أنواع المجموعات وطرائق التعبير عنها.</p>
+                    <a href="#" class="btn">عرض الدرس</a>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>الدرس 2: حل المتباينات المركبة</h3>
+                    <p>حل متباينات مركبة تحتوي على أداة الربط (و) أو (أو)، وتمثيل مجموعة حلها على خط الأعداد.</p>
+                    <a href="#" class="btn">عرض الدرس</a>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>الدرس 3: حل معادلات القيمة المطلقة ومتبايناتها</h3>
+                    <p>حل معادلات القيمة المطلقة ومتبايناتها، وتمثيل مجموعة الحل على خط الأعداد.</p>
+                    <a href="#" class="btn">عرض الدرس</a>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>الدرس 4: تمثيل المتباينات الخطية بمتغيرين بيانياً</h3>
+                    <p>تمثيل المتباينات الخطية بمتغيرين في المستوى الإحداثي، تحديد منطقة الحلول الممكنة.</p>
+                    <a href="#" class="btn">عرض الدرس</a>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>مشروع الوحدة: المتباينات والعلم</h3>
+                    <p>توظيف المتباينات الخطية في مواقف علمية مختلفة، البحث عن تطبيقات حياتية للمتباينات.</p>
+                    <a href="#" class="btn">عرض المشروع</a>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>معمل برمجية جوجيرا</h3>
+                    <p>استخدام برمجية جوجيرا لتمثيل المتباينات الخطية بمتغيرين بيانياً في المستوى الإحداثي.</p>
+                    <a href="#" class="btn">عرض المعمل</a>
+                </div>
+            </div>
+            
+            <!-- قسم الأسئلة -->
+            <section class="questions-section">
+                <div class="questions-header">
+                    <h2 class="questions-title">أسئلة تقييمية - الوحدة 1</h2>
+                    <div class="quiz-controls">
+                        <button class="quiz-btn" id="start-quiz">بدء الاختبار</button>
+                        <button class="quiz-btn" id="check-answers" disabled>تحقق من الإجابات</button>
+                        <button class="quiz-btn" id="reset-quiz" disabled>إعادة الاختبار</button>
+                    </div>
+                </div>
+                
+                <div id="questions-container">
+                    <!-- سيتم إضافة الأسئلة هنا ديناميكياً -->
+                </div>
+                
+                <div class="quiz-results" id="quiz-results">
+                    <h3 class="results-title">نتيجة الاختبار</h3>
+                    <div class="score" id="score">0/0</div>
+                    <p class="results-message" id="results-message"></p>
+                    <button class="quiz-btn" id="close-results">إغلاق النتائج</button>
+                </div>
+            </section>
+            
+            <div class="page-navigation">
+                <button class="nav-btn" id="prev-btn" disabled>
+                    <span>←</span> السابق
+                </button>
+                <button class="nav-btn" id="next-btn">
+                    التالي <span>→</span>
+                </button>
+            </div>
+        </main>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p>مديرية تربية قصبة اربد - مدرسة حوارة الثانوية للبنين</p>
+            <div class="footer-links">
+                <a href="#">اتصل بنا</a>
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">الشروط والأحكام</a>
+                <a href="#">الأسئلة الشائعة</a>
+            </div>
+            <p class="copyright">© 2025 مدرسة حوارة الثانوية للبنين. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات الأسئلة
+        const questionsData = {
+            '1': [
+                {
+                    id: 1,
+                    question: "حل المتباينة -9x + 17 ≥ -64 هو:",
+                    options: [
+                        { text: "x ≤ 9", correct: true },
+                        { text: "x ≥ 9", correct: false },
+                        { text: "x ≤ -9", correct: false },
+                        { text: "x ≥ -9", correct: false }
+                    ],
+                    explanation: "لحل المتباينة -9x + 17 ≥ -64، نطرح 17 من الطرفين: -9x ≥ -81، ثم نقسم على -9 مع عكس إشارة المتباينة: x ≤ 9."
+                },
+                {
+                    id: 2,
+                    question: "الفترة التي تعبر عن التمثيل البياني للقيم x ≤ 4 هي:",
+                    options: [
+                        { text: "(4, ∞)", correct: false },
+                        { text: "[4, ∞)", correct: false },
+                        { text: "(-∞, 4)", correct: false },
+                        { text: "(-∞, 4]", correct: true }
+                    ],
+                    explanation: "الفترة (-∞, 4] تعبر عن جميع القيم الأصغر من أو تساوي 4."
+                },
+                {
+                    id: 3,
+                    question: "المتباينة المركبة التي تعبر عن التمثيل البياني للقيم x < -1 أو x ≥ 3 هي:",
+                    options: [
+                        { text: "-1 < x < 3", correct: false },
+                        { text: "x ≤ -1 أو x > 3", correct: false },
+                        { text: "x < -1 أو x ≥ 3", correct: true },
+                        { text: "x > -1 أو x ≤ 3", correct: false }
+                    ],
+                    explanation: "المتباينة المركبة x < -1 أو x ≥ 3 تعبر عن قيم x الأقل من -1 أو الأكبر من أو تساوي 3."
+                },
+                {
+                    id: 4,
+                    question: "مجموعة حل المتباينة -7 < x + 2 < 4 هي:",
+                    options: [
+                        { text: "(-5, 6)", correct: false },
+                        { text: "(-9, 6)", correct: false },
+                        { text: "(-5, 2)", correct: false },
+                        { text: "(-9, 2)", correct: true }
+                    ],
+                    explanation: "لحل المتباينة -7 < x + 2 < 4، نطرح 2 من جميع الأطراف: -9 < x < 2."
+                },
+                {
+                    id: 5,
+                    question: "مجموعة حل المعادلة |x + 5| = 2 هي:",
+                    options: [
+                        { text: "(-3, 3)", correct: false },
+                        { text: "(-3, -7)", correct: false },
+                        { text: "(-2, 2)", correct: false },
+                        { text: "(-7, -3)", correct: true }
+                    ],
+                    explanation: "لحل المعادلة |x + 5| = 2، نكتب المعادلتين: x + 5 = 2 أو x + 5 = -2، ومنه x = -3 أو x = -7."
+                }
+            ],
+            '2': [
+                {
+                    id: 1,
+                    question: "مجال العلاقة {(3, 5), (2, -2), (1, 5), (0, -2), (1, 2)} هو:",
+                    options: [
+                        { text: "{0, 1, 2, 3}", correct: true },
+                        { text: "{-2, 2, 5}", correct: false },
+                        { text: "{0, 2, 3}", correct: false },
+                        { text: "{-2, 0, 1}", correct: false }
+                    ],
+                    explanation: "مجال العلاقة هو مجموعة القيم الأولى في الأزواج المرتبة، وهي {0, 1, 2, 3}."
+                },
+                {
+                    id: 2,
+                    question: "إذا كان f(x) = x² + 2x - 3 فإن f(1) تساوي:",
+                    options: [
+                        { text: "-3", correct: false },
+                        { text: "-1", correct: false },
+                        { text: "0", correct: true },
+                        { text: "3", correct: false }
+                    ],
+                    explanation: "f(1) = (1)² + 2(1) - 3 = 1 + 2 - 3 = 0."
+                }
+            ]
+        };
+
+        // متغيرات حالة الاختبار
+        let currentUnit = '1';
+        let currentQuestions = [];
+        let userAnswers = {};
+        let quizStarted = false;
+
+        // تنقل بين الوحدات
+        document.querySelectorAll('.units-list a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // إزالة النشاط من جميع الروابط
+                document.querySelectorAll('.units-list a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // إضافة النشاط للرابط المحدد
+                this.classList.add('active');
+                
+                // تغيير محتوى الصفحة بناءً على الوحدة المحددة
+                const unitId = this.getAttribute('data-unit');
+                updateUnitContent(unitId);
+            });
+        });
+        
+        // تحديث محتوى الوحدة
+        function updateUnitContent(unitId) {
+            const unitTitle = document.querySelector('.unit-title');
+            const unitInfo = document.querySelector('.unit-info');
+            const lessonsGrid = document.querySelector('.lessons-grid');
+            const questionsTitle = document.querySelector('.questions-title');
+            
+            // بيانات الوحدات
+            const unitsData = {
+                '1': {
+                    title: 'الوحدة 1: المتباينات الخطية',
+                    lessons: [
+                        { title: 'الدرس 1: المجموعات والفترات', desc: 'التعبير عن المتباينات باستعمال المجموعات والفترات، أنواع المجموعات وطرائق التعبير عنها.' },
+                        { title: 'الدرس 2: حل المتباينات المركبة', desc: 'حل متباينات مركبة تحتوي على أداة الربط (و) أو (أو)، وتمثيل مجموعة حلها على خط الأعداد.' },
+                        { title: 'الدرس 3: حل معادلات القيمة المطلقة ومتبايناتها', desc: 'حل معادلات القيمة المطلقة ومتبايناتها، وتمثيل مجموعة الحل على خط الأعداد.' },
+                        { title: 'الدرس 4: تمثيل المتباينات الخطية بمتغيرين بيانياً', desc: 'تمثيل المتباينات الخطية بمتغيرين في المستوى الإحداثي، تحديد منطقة الحلول الممكنة.' },
+                        { title: 'مشروع الوحدة: المتباينات والعلم', desc: 'توظيف المتباينات الخطية في مواقف علمية مختلفة، البحث عن تطبيقات حياتية للمتباينات.' },
+                        { title: 'معمل برمجية جوجيرا', desc: 'استخدام برمجية جوجيرا لتمثيل المتباينات الخطية بمتغيرين بيانياً في المستوى الإحداثي.' }
+                    ]
+                },
+                '2': {
+                    title: 'الوحدة 2: العلاقات والاقترانات',
+                    lessons: [
+                        { title: 'الدرس 1: الاقترانات', desc: 'تعريف العلاقة، تحديد ما إذا كانت العلاقة اقتراناً أم لا، تحديد مجال الاقتران ومداه.' },
+                        { title: 'الدرس 2: تفسير التمثيلات البيانية', desc: 'تفسير التمثيلات البيانية للعلاقات، منحنيات التحويل، منحنى الموقع-الزمن.' },
+                        { title: 'الدرس 3: الاقتران التربيعي', desc: 'تعريف الاقتران التربيعي وخصائصه، تمثيل الاقتران التربيعي بيانياً في المستوى الإحداثي.' },
+                        { title: 'الدرس 4: التحويلات الهندسية للاقترانات التربيعية', desc: 'تمثيل منحنيات الاقترانات التربيعية الناتجة عن تطبيق تحويل هندسي أو أكثر.' },
+                        { title: 'مشروع الوحدة: القطع المكافئ في حياتنا', desc: 'البحث عن الاقتران التربيعي في نماذج حياتية مثل الجسور ونوافير المياه.' },
+                        { title: 'معمل برمجية جوجيرا', desc: 'استكشاف التحويلات الهندسية للاقتران التربيعي باستخدام برمجية جوجيرا.' }
+                    ]
+                },
+                '3': {
+                    title: 'الوحدة 3: المعادلات التربيعية',
+                    lessons: [
+                        { title: 'الدرس 1: حل المعادلات التربيعية بيانياً', desc: 'حل المعادلة التربيعية بيانياً، جذور المعادلة، أصفار الاقتران.' },
+                        { title: 'الدرس 2: حل المعادلات التربيعية بالتحليل (1)', desc: 'حل المعادلات التربيعية بالتحليل، خاصية الضرب الصفري.' },
+                        { title: 'الدرس 3: حل المعادلات التربيعية بالتحليل (2)', desc: 'استكمال حل المعادلات التربيعية بالتحليل، حالات خاصة.' },
+                        { title: 'الدرس 4: حل المعادلات التربيعية بإكمال المربع', desc: 'حل المعادلات التربيعية بطريقة إكمال المربع.' },
+                        { title: 'الدرس 5: حل المعادلات التربيعية باستعمال القانون العام', desc: 'حل المعادلات التربيعية باستعمال القانون العام.' },
+                        { title: 'الدرس 6: حل معادلات خاصة', desc: 'حل معادلات خاصة، معادلات يمكن تحويلها إلى معادلات تربيعية.' }
+                    ]
+                },
+                '4': {
+                    title: 'الوحدة 4: الهندسة الإحداثية',
+                    lessons: [
+                        { title: 'الدرس 1: المسافة في المستوى الإحداثي', desc: 'إيجاد المسافة بين نقطتين في المستوى الإحداثي باستعمال نظرية فيثاغورس.' },
+                        { title: 'الدرس 2: المسافة بين نقطة ومستقيم', desc: 'إيجاد المسافة بين نقطة ومستقيم في المستوى الإحداثي.' },
+                        { title: 'الدرس 3: البرهان الإحداثي', desc: 'استعمال الإحداثيات في إثبات خصائص الأشكال الهندسية.' },
+                        { title: 'مشروع الوحدة: الهندسة الإحداثية والخريطة', desc: 'تطبيق مفاهيم الهندسة الإحداثية في قراءة الخرائط وتحديد المواقع.' }
+                    ]
+                }
+            };
+            
+            // تحديث محتوى الوحدة
+            if (unitsData[unitId]) {
+                unitTitle.textContent = unitsData[unitId].title;
+                questionsTitle.textContent = `أسئلة تقييمية - ${unitsData[unitId].title}`;
+                
+                // تحديث الدروس
+                lessonsGrid.innerHTML = '';
+                unitsData[unitId].lessons.forEach(lesson => {
+                    const lessonCard = document.createElement('div');
+                    lessonCard.className = 'lesson-card';
+                    lessonCard.innerHTML = `
+                        <h3>${lesson.title}</h3>
+                        <p>${lesson.desc}</p>
+                        <a href="#" class="btn">عرض الدرس</a>
+                    `;
+                    lessonsGrid.appendChild(lessonCard);
+                });
+                
+                // تحديث الأسئلة
+                currentUnit = unitId;
+                resetQuiz();
+            }
+        }
+        
+        // بدء الاختبار
+        document.getElementById('start-quiz').addEventListener('click', startQuiz);
+        
+        function startQuiz() {
+            quizStarted = true;
+            currentQuestions = questionsData[currentUnit] || [];
+            userAnswers = {};
+            
+            // تفعيل أزرار التحكم
+            document.getElementById('check-answers').disabled = false;
+            document.getElementById('reset-quiz').disabled = false;
+            document.getElementById('start-quiz').disabled = true;
+            
+            // عرض الأسئلة
+            displayQuestions();
+        }
+        
+        // عرض الأسئلة
+        function displayQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            if (currentQuestions.length === 0) {
+                container.innerHTML = '<p>لا توجد أسئلة متاحة لهذه الوحدة حالياً.</p>';
+                return;
+            }
+            
+            currentQuestions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question-container';
+                questionElement.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-text">${question.question}</div>
+                        <div class="question-number">سؤال ${index + 1}</div>
+                    </div>
+                    <div class="options-container">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="option" data-question="${question.id}" data-option="${optIndex}">
+                                <div class="option-label">${String.fromCharCode(1632 + optIndex)}</div>
+                                <div class="option-text">${option.text}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback-${question.id}"></div>
+                `;
+                container.appendChild(questionElement);
+            });
+            
+            // إضافة مستمعي الأحداث للخيارات
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    if (!quizStarted) return;
+                    
+                    const questionId = this.getAttribute('data-question');
+                    const optionIndex = this.getAttribute('data-option');
+                    
+                    // إزالة التحديد من جميع خيارات هذا السؤال
+                    document.querySelectorAll(`.option[data-question="${questionId}"]`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // تحديد الخيار المختار
+                    this.classList.add('selected');
+                    
+                    // حفظ إجابة المستخدم
+                    userAnswers[questionId] = parseInt(optionIndex);
+                });
+            });
+        }
+        
+        // التحقق من الإجابات
+        document.getElementById('check-answers').addEventListener('click', checkAnswers);
+        
+        function checkAnswers() {
+            if (!quizStarted || Object.keys(userAnswers).length === 0) {
+                alert('يرجى الإجابة على الأسئلة أولاً');
+                return;
+            }
+            
+            let correctCount = 0;
+            
+            currentQuestions.forEach(question => {
+                const userAnswerIndex = userAnswers[question.id];
+                const isCorrect = userAnswerIndex !== undefined && 
+                                 question.options[userAnswerIndex].correct;
+                
+                if (isCorrect) {
+                    correctCount++;
+                }
+                
+                // عرض التغذية الراجعة
+                const feedbackElement = document.getElementById(`feedback-${question.id}`);
+                feedbackElement.textContent = question.explanation;
+                feedbackElement.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+                feedbackElement.style.display = 'block';
+                
+                // تلوين الخيارات
+                const options = document.querySelectorAll(`.option[data-question="${question.id}"]`);
+                options.forEach((option, index) => {
+                    if (question.options[index].correct) {
+                        option.classList.add('correct');
+                    } else if (index === userAnswerIndex && !question.options[index].correct) {
+                        option.classList.add('incorrect');
+                    }
+                });
+            });
+            
+            // عرض النتائج
+            const scoreElement = document.getElementById('score');
+            const resultsMessage = document.getElementById('results-message');
+            const resultsElement = document.getElementById('quiz-results');
+            
+            scoreElement.textContent = `${correctCount}/${currentQuestions.length}`;
+            
+            if (correctCount === currentQuestions.length) {
+                resultsMessage.textContent = 'ممتاز! لقد أجبت على جميع الأسئلة بشكل صحيح.';
+            } else if (correctCount >= currentQuestions.length / 2) {
+                resultsMessage.textContent = 'جيد، لكن يمكنك التحسين. راجع الدروس مرة أخرى.';
+            } else {
+                resultsMessage.textContent = 'يحتاج إلى تحسين. ننصحك بمراجعة الدروس بعناية.';
+            }
+            
+            resultsElement.style.display = 'block';
+        }
+        
+        // إعادة الاختبار
+        document.getElementById('reset-quiz').addEventListener('click', resetQuiz);
+        
+        function resetQuiz() {
+            quizStarted = false;
+            userAnswers = {};
+            
+            // إعادة تعيين أزرار التحكم
+            document.getElementById('check-answers').disabled = true;
+            document.getElementById('reset-quiz').disabled = true;
+            document.getElementById('start-quiz').disabled = false;
+            
+            // إخفاء النتائج
+            document.getElementById('quiz-results').style.display = 'none';
+            
+            // مسح الأسئلة
+            document.getElementById('questions-container').innerHTML = '';
+        }
+        
+        // إغلاق النتائج
+        document.getElementById('close-results').addEventListener('click', function() {
+            document.getElementById('quiz-results').style.display = 'none';
+        });
+        
+        // تنقل بين الصفحات
+        document.getElementById('next-btn').addEventListener('click', function() {
+            alert('الانتقال إلى الصفحة التالية');
+        });
+        
+        document.getElementById('prev-btn').addEventListener('click', function() {
+            alert('الانتقال إلى الصفحة السابقة');
+        });
+        
+        // تهيئة الصفحة
+        updateUnitContent('1');
+    </script>
+</body>
+</html>
